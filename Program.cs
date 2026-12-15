@@ -1,3 +1,5 @@
+using System.Numerics;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEndpointsApiExplorer();
@@ -15,7 +17,7 @@ app.UseHttpsRedirection();
 
 app.MapGet("/api/lesha_mak34_gmail_com", (string x, string y) =>
 {
-    if (int.TryParse(x, out int a) && int.TryParse(y, out int b))
+    if (BigInteger.TryParse(x, out BigInteger a) && BigInteger.TryParse(y, out BigInteger b))
     {
         return GetLowestCommonMultiple(a, b).ToString();
     }
@@ -28,12 +30,12 @@ app.MapGet("/api/lesha_mak34_gmail_com", (string x, string y) =>
 
 app.Run();
 
-int GetLowestCommonMultiple(int a, int b)
+BigInteger GetLowestCommonMultiple(BigInteger a, BigInteger b)
 {
     return a * b / GCD(a, b);
 }
 
-int GCD(int a, int b)
+BigInteger GCD(BigInteger a, BigInteger b)
 {
     if (b > a) return GCD(b, a);
 
